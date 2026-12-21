@@ -1,6 +1,11 @@
+orbital-ledger
+==============
+
+EU rebrand of ``brandon-rhodes/python-sgp4``. License: MIT.
+
 
 This package compiles the official C++ code from `Revisiting Spacetrack
-Report #3`_ (AIAA 2006-6753) — specifically, the 2023 May 09 release
+Report #3`_ (AIAA 2006-6753) — specifically, the 2023 May 09 release
 from David Vallado’s `Fundamentals of Astrodynamics and Applications`_
 webpage — and uses it to compute the positions of satellites in Earth
 orbit.  Satellite orbital elements can be loaded from either a legacy
@@ -17,17 +22,17 @@ now selected automatically:
 
 * SGP4 — the ‘Simplified General Perturbations' model is used for
   satellites close enough to Earth that their orbit takes less than
-  225 minutes (3 hours 45 minutes) to complete.
+  225 minutes (3 hours 45 minutes) to complete.
 
 * SDP4 — the ‘Simplified Deep Space Perturbations' model is used for
-  satellites farther from Earth, which take 225 minutes or longer to
+  satellites farther from Earth, which take 225 minutes or longer to
   compete an orbit.
 
 If your machine can’t install or compile the C++ code, then this package
 falls back to using a slower pure-Python implementation of the library.
-Tests make sure that its positions **agree to within 0.1 mm** with the
+Tests make sure that its positions **agree to within 0.1 mm** with the
 standard version of the algorithm — an error far less than the
-1–3 km/day by which satellites themselves deviate from the ideal orbits
+1–3 km/day by which satellites themselves deviate from the ideal orbits
 described in TLE files.
 
 An accelerated routine is available that, given a series of times and of
@@ -62,7 +67,7 @@ True
 This library uses the same function names as the official C++ code, to
 help users who are already familiar with SGP4 in other languages.  Here
 is how to compute the x,y,z position and velocity for the International
-Space Station at 20:42:00 on 2019 December 9:
+Space Station at 20:42:00 on 2019 December 9:
 
 >>> from sgp4.api import Satrec
 >>>
@@ -86,12 +91,12 @@ As input, you can provide either:
   number.  Note that modern Julian Dates are greater than 2,450,000
   which means that nearly half of the precision of a 64-bit float will
   be consumed by the whole part that specifies the day.  The remaining
-  digits will provide a precision for the fraction of around 20.1 µs.
+  digits will provide a precision for the fraction of around 20.1 us.
   This should be no problem for the accuracy of your result — satellite
   positions are usually off by a few kilometers anyway, far less than a
-  satellite moves in 20.1 µs — but if you run a solver that dives down
+  satellite moves in 20.1 us — but if you run a solver that dives down
   into the microseconds while searching for a rising or setting time,
-  the solver might be bothered by the 20.1 µs plateau between each jump
+  the solver might be bothered by the 20.1 us plateau between each jump
   in the satellite’s position.
 
 * Or, you can provide a coarse date ``jd`` plus a very precise fraction
@@ -156,7 +161,7 @@ will soon run out of satellite numbers.
 
 * Some authorities are now distributing satellite elements in an “OMM”
   Orbit Mean Elements Message format that replaces the TLE format.  You
-  can learn about OMM in Dr. T.S. Kelso’s `“A New Way to Obtain GP Data”
+  can learn about OMM in Dr. T.S. Kelso’s `“A New Way to Obtain GP Data”
   <https://celestrak.com/NORAD/documentation/gp-data-formats.php>`_ at
   the CelesTrak site.
 
@@ -494,12 +499,12 @@ over again to propagate positions for different times.
   (loaded from the TLE, but otherwise ignored).
 | ``nddot`` — Second time derivative of the mean motion
   (loaded from the TLE, but otherwise ignored).
-| ``bstar`` — Ballistic drag coefficient B* (1/earth radii).
-| ``inclo`` — Inclination (radians 0 ≤ i < pi).
-| ``nodeo`` — Right ascension of ascending node (radians 0 ≤ Ω < 2pi).
+| ``bstar`` — Ballistic drag coefficient B* (1/earth radii).
+| ``inclo`` — Inclination (radians 0 ≤ i < pi).
+| ``nodeo`` — Right ascension of ascending node (radians 0 ≤ Ω < 2pi).
 | ``ecco`` — Eccentricity.
-| ``argpo`` — Argument of perigee (radians 0 ≤ ω < 2pi).
-| ``mo`` — Mean anomaly (radians 0 ≤ M < 2pi).
+| ``argpo`` — Argument of perigee (radians 0 ≤ ω < 2pi).
+| ``mo`` — Mean anomaly (radians 0 ≤ M < 2pi).
 | ``no_kozai`` — Mean motion (radians/minute).
 | ``no`` — Alias for ``no_kozai``, for compatibility with old code.
 
@@ -514,11 +519,11 @@ These are computed when the satellite is first loaded,
 as a convenience for callers who might be interested in them.
 They aren’t used by the SGP4 propagator itself.
 
-| ``a`` — Semi-major axis (earth radii).
+| ``a`` — Semi-major axis (earth radii).
 | ``altp`` — Altitude of the satellite at perigee
-  (earth radii, assuming a spherical Earth).
+  (earth radii, assuming a spherical Earth).
 | ``alta`` — Altitude of the satellite at apogee
-  (earth radii, assuming a spherical Earth).
+  (earth radii, assuming a spherical Earth).
 | ``argpdot`` — Rate at which the argument of perigee is changing
   (radians/minute).
 | ``gsto`` — Greenwich Sidereal Time at the satellite’s epoch (radians).
@@ -550,9 +555,9 @@ They aren’t used by the SGP4 propagator itself.
 The possible ``error`` codes are:
 
 0. No error.
-1. Mean eccentricity is outside the range 0 ≤ e < 1.
+1. Mean eccentricity is outside the range 0 ≤ e < 1.
 2. Mean motion has fallen below zero.
-3. Perturbed eccentricity is outside the range 0 ≤ e ≤ 1.
+3. Perturbed eccentricity is outside the range 0 ≤ e ≤ 1.
 4. Length of the orbit’s semi-latus rectum has fallen below zero.
 5. (No longer used.)
 6. Orbit has decayed: the computed position is underground.
@@ -571,7 +576,7 @@ bodies.  They omit both the shorter-term and longer-term periodic
 pertubations from the Sun and Moon that SGP4 applies right before
 computing each position.
 
-| ``am`` — Average semi-major axis (earth radii).
+| ``am`` — Average semi-major axis (earth radii).
 | ``em`` — Average eccentricity.
 | ``im`` — Average inclination (radians).
 | ``Om`` — Average right ascension of ascending node (radians).
@@ -613,8 +618,8 @@ Validation against the official algorithm
 -----------------------------------------
 
 This implementation passes all of the automated tests in the August 2010
-release of the reference implementation of SGP4 by Vallado et al., who
-originally published their revision of SGP4 in 2006:
+release of the reference implementation of SGP4 by Vallado et al., who
+originally published their revision of SGP4 in 2006:
 
     Vallado, David A., Paul Crawford, Richard Hujsak, and T.S. Kelso,
     “Revisiting Spacetrack Report #3,” presented at the AIAA/AAS
@@ -634,9 +639,9 @@ Developers can check out this full project from GitHub:
 
 https://github.com/brandon-rhodes/python-sgp4
 
-To run its unit tests, install Python 2, Python 3, and the ``tox``
-testing tool.  The tests runing in Python 2 will exercise the fallback
-pure-Python version of the routines, while Python 3 exercises the fast
+To run its unit tests, install Python 2, Python 3, and the ``tox``
+testing tool.  The tests runing in Python 2 will exercise the fallback
+pure-Python version of the routines, while Python 3 exercises the fast
 new C++ accelerated code::
 
     cd python-sgp4
@@ -693,7 +698,7 @@ Changelog
 
 2023-10-01 — 2.23
 
-* Tweaked tests to resolve breakage introduced by Python 3.12.
+* Tweaked tests to resolve breakage introduced by Python 3.12.
 
 2023-04-27 — 2.22
 
@@ -712,7 +717,7 @@ Changelog
 * If the user doesn’t set a satellite’s ``classification``, it now
   defaults to ``'U'`` for ‘unclassified’.
 
-2022-04-06 — 2.21
+2021-07-01 — 2.20
 
 * Added ``dump_satrec()`` to the ``sgp4.conveniences`` module.
 
@@ -721,21 +726,6 @@ Changelog
 
 * Removed ``.whichconst`` from Python ``Satrec``, to help users avoid
   writing code that will break when the C++ extension is available.
-
-2021-07-01 — 2.20
-
-* Taught ``sgp4init()`` to round both ``epochdays`` and ``jdsatepochF``
-  to the same 8 decimal places used for the date fraction in a TLE, if
-  the user-supplied ``epoch`` itself has 8 or fewer digits behind the
-  decimal point.  This should make it easier to build satellites that
-  round-trip to TLE format with perfect accuracy.
-
-* Fixed how ``export_tle()`` formats the BSTAR field when its value, if
-  written in scientific notation, has a positive exponent.
-
-* Fixed the ``epochyr`` assigned by ``sgp4init()`` so years before 2000
-  have two digits instead of three (for example, so that 1980 produces
-  an ``epochyr`` of 80 instead of 980).
 
 2021-04-22 — 2.19
 
@@ -778,5 +768,5 @@ Changelog
 | 2015-01-15 — 1.4 — Display detailed help when TLE input does not match format.
 | 2014-06-26 — 1.3 — Return ``(NaN,NaN,NaN)`` vectors on error and set ``.error_message``
 | 2013-11-29 — 1.2 — Made ``epochyr`` 4 digits; add ``datetime`` for ``.epoch``
-| 2012-11-22 — 1.1 — Python 3 compatibility; more documentation
+| 2012-11-22 — 1.1 — Python 3 compatibility; more documentation
 | 2012-08-27 — 1.0 — Initial release
