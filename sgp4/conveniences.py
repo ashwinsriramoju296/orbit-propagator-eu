@@ -111,3 +111,14 @@ def dump_satrec(sat, sat2=None):
                 verdict = '==' if (value == value2) else '!='
                 line = '{0:39} {1} {2!r}\n'.format(line[:-1], verdict, value2)
             yield line
+
+
+def orbital_period_minutes(sat):
+    """Return the orbital period of ``sat`` in minutes.
+
+    The period is computed from the Kozai mean motion stored on the
+    satellite record, so it is available immediately after the satellite
+    has been initialised and does not require a propagation step.
+
+    """
+    return 2 * pi / sat.no_kozai
